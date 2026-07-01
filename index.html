@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section id="login-view" class="login-view">
+      <form id="login-form" class="login-card">
+        <div>
+          <span class="brand-mark">IM</span>
+          <p class="eyebrow">Secure access</p>
+          <h1>InventoryPro Login</h1>
+        </div>
+        <label class="field">User Name
+          <input id="login-username" name="username" autocomplete="username" required>
+        </label>
+        <label class="field">Password
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="login-error" class="form-error" hidden>Invalid user name or password.</p>
+        <button class="primary" type="submit">Login</button>
+      </form>
+    </section>
+
+    <aside class="sidebar app-view" hidden>
+      <div class="brand">
+        <span class="brand-mark">IM</span>
+        <div>
+          <strong>InventoryPro</strong>
+          <small id="role-label">Control center</small>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <button class="logout-btn" data-action="logout">Logout</button>
+    </aside>
+
+    <main class="shell app-view" hidden>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="section-eyebrow">Operations</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <span id="session-user" class="session-user"></span>
+          <label class="search">
+            <span>Search</span>
+            <input id="global-search" type="search" placeholder="Item, order, customer">
+          </label>
+          <button class="primary" id="quick-add">Add Record</button>
+        </div>
+      </header>
+
+      <section id="toast" class="toast" hidden></section>
+      <section id="content" class="content"></section>
+    </main>
+
+    <dialog id="record-dialog">
+      <form method="dialog" class="dialog-card" id="record-form">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">New entry</p>
+            <h2 id="dialog-title">Add Record</h2>
+          </div>
+          <button class="icon-btn" type="button" value="cancel" aria-label="Close" data-action="close-dialog">x</button>
+        </div>
+        <div id="form-fields" class="form-grid"></div>
+        <menu class="dialog-actions">
+          <button type="button" value="cancel" data-action="close-dialog">Cancel</button>
+          <button class="primary" id="save-record" value="default">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
